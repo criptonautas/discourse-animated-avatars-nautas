@@ -17,26 +17,9 @@ solo se muestra en la página de perfil y en la tarjeta de usuario, y solo para 
 - `animated_gif_avatar_to_webp`: convierte automáticamente los avatares gif animados a webp al subirlos, reduciendo el tamaño del archivo. (por defecto: true)
 - `animated_gif_avatar_webp_quality`: calidad de la conversión de gif a webp. Se recomienda entre 75% y 100% (por defecto: 80%)
 
-## Activar el redimensionado de gif
+## Redimensionado
 
-Opcionalmente, tu `app.yml` puede configurarse para instalar gifsicle además del plugin.
-
-Esto permite recortar y redimensionar las subidas de gif para ajustarlas a un avatar cuadrado. Si no se incluye la dependencia,
-los gif conservan su relación de aspecto original. La dependencia no es necesaria para la conversión automática de gif a webp.
-
-```
-hooks:
-  after_code:
-    - exec:
-        cd: $home/plugins
-        cmd:
-          - git clone https://github.com/criptonautas/discourse-animated-avatars-nautas.git
-    - exec:
-        cd: $home/plugins/discourse-animated-avatars-nautas
-        raise_on_fail: false
-        cmd:
-          - $home/plugins/discourse-animated-avatars-nautas/scripts/install.sh
-```
+Los avatares animados se redimensionan a un cuadrado con libvips, que Discourse ya incluye, así que no hace falta instalar nada más. Las animaciones que no son cuadradas se estiran para encajar, no se recortan.
 
 ## Licencia
 

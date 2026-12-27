@@ -19,7 +19,7 @@ solo se muestra en la página de perfil y en la tarjeta de usuario, y solo para 
 
 ## Redimensionado
 
-Los avatares animados se redimensionan a un cuadrado con libvips, que Discourse ya incluye, así que no hace falta instalar nada más. Las animaciones que no son cuadradas se estiran para encajar, no se recortan.
+Los avatares animados se redimensionan a un cuadrado con libvips, que Discourse ya incluye, así que no hace falta instalar nada más. Las animaciones que no son cuadradas se recortan al centro, como los avatares estáticos, con libvips 8.19 o posterior. Las versiones anteriores dañan la animación al recortarla, así que ahí se estiran para encajar.
 
 ## Licencia
 

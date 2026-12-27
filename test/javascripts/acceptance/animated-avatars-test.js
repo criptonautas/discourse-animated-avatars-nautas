@@ -4,6 +4,7 @@ import { cloneJSON } from "discourse/lib/object";
 import userFixtures from "discourse/tests/fixtures/user-fixtures";
 import { acceptance } from "discourse/tests/helpers/qunit-helpers";
 import Topics from "../fixtures/topic-fixtures";
+import userCards from "../fixtures/user-card-fixtures";
 
 acceptance("Animated avatars topic tests", function (needs) {
   needs.pretender((server, helper) => {
@@ -76,3 +77,59 @@ acceptance(
     });
   }
 );
+
+acceptance("Animated avatars user card tests", function (needs) {
+  needs.pretender((server, helper) => {
+    server.get("/t/1000.json", () => helper.response(Topics["/t/1000.json"]));
+    server.get("/u/:username/card.json", (request) =>
+      helper.response(userCards[request.params.username])
+    );
+  });
+
+  async function showCard(assert, username) {
+    await click(".topic-map__users-trigger");
+    await click(`a[data-user-card="${username}"]`);
+
+    assert
+      .dom("#user-card .card-huge-avatar img.avatar")
+      .exists("the card renders the avatar");
+  }
+
+  test("animates the card avatar of a GIF avatar", async function (assert) {
+    await visit("/t/-/1000");
+    await showCard(assert, "uwe_keim");
+
+    assert
+      .dom("#user-card img.animated-avatar")
+      .hasAttribute(
+        "src",
+        /\.gif$/,
+        "the card avatar points at the animated format"
+      );
+  });
+
+  test("animates the card avatar of a WebP avatar", async function (assert) {
+    await visit("/t/-/1000");
+    await showCard(assert, "sam");
+
+    assert
+      .dom("#user-card img.animated-avatar")
+      .hasAttribute(
+        "src",
+        /\.webp$/,
+        "the card avatar points at the animated format"
+      );
+  });
+
+  test("keeps a static card avatar for users without an animated upload", async function (assert) {
+    await visit("/t/-/1000");
+    await showCard(assert, "pekka");
+
+    assert
+      .dom("#user-card img.avatar")
+      .hasAttribute("src", /\.png$/, "the card avatar stays static");
+    assert
+      .dom("#user-card img.animated-avatar")
+      .doesNotExist("no animation class is added");
+  });
+});

@@ -19,7 +19,7 @@ one is shown only on the user's profile page and user card, and only for users a
 
 ## Resizing
 
-Animated avatars are resized to a square with libvips, which Discourse already includes, so no extra packages are needed. Animations that are not square are stretched to fit, not cropped.
+Animated avatars are resized to a square with libvips, which Discourse already includes, so no extra packages are needed. Animations that are not square are centre-cropped, like static avatars, on libvips 8.19 or newer. Older versions corrupt the animation when cropping, so there they are stretched to fit.
 
 ## License
 
